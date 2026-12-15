@@ -8,6 +8,15 @@
     scroll-padding-top: 4.5rem;
   }
 
+  :focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 3px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #5eead4;
+  }
+
   body {
     @apply min-w-[320px] bg-slate-50 font-sans text-slate-900 antialiased dark:bg-ink-950 dark:text-slate-50;
   }

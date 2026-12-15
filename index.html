@@ -8,13 +8,175 @@
       name="description"
       content="Naitik Dholakiya is a full-stack developer building thoughtful, useful digital experiences."
     />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://naitik-dholakiya.github.io/my-portfolio/"
+    />
+    <meta
+      property="og:title"
+      content="Naitik Dholakiya — Full-Stack Developer"
+    />
+    <meta
+      property="og:description"
+      content="Naitik Dholakiya is a full-stack developer building thoughtful, useful digital experiences."
+    />
+    <meta
+      property="og:image"
+      content="https://naitik-dholakiya.github.io/my-portfolio/assets/hero-optimized.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="Portrait of Naitik Dholakiya"
+    />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1440" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="canonical"
+      href="https://naitik-dholakiya.github.io/my-portfolio/"
+    />
     <title>Naitik Dholakiya — Full-Stack Developer</title>
+    <script>
+      (() => {
+        const savedTheme = window.localStorage.getItem("portfolio-theme");
+        const theme =
+          savedTheme === "light" || savedTheme === "dark"
+            ? savedTheme
+            : window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute("content", theme === "dark" ? "#101c2b" : "#f2f8f8");
+      })();
+    </script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      #app-loader {
+        align-items: center;
+        background: #f8fafc;
+        color: #0f172a;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100svh;
+      }
+
+      #app-loader__mark {
+        align-items: center;
+        background: #101c2b;
+        border-radius: 1rem;
+        color: #fff;
+        display: flex;
+        font: 700 1.5rem/1 "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        height: 4rem;
+        justify-content: center;
+        width: 4rem;
+      }
+
+      #app-loader__mark span {
+        color: #3ee0cf;
+      }
+
+      #app-loader__spinner {
+        animation: loader-spin 0.8s linear infinite;
+        border: 2px solid #cbd5e1;
+        border-radius: 50%;
+        border-top-color: #0f766e;
+        height: 1.5rem;
+        width: 1.5rem;
+      }
+
+      #app-loader__label {
+        font: 500 0.9375rem/1.5 "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        margin: 0;
+      }
+
+      @keyframes loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .dark #app-loader {
+        background: #101c2b;
+        color: #e2e8f0;
+      }
+
+      .dark #app-loader__mark {
+        background: #172637;
+      }
+
+      .dark #app-loader__spinner {
+        border-color: #475569;
+        border-top-color: #3ee0cf;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #app-loader__spinner {
+          animation: none;
+        }
+      }
+    </style>
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/src/assets/ND.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/my-portfolio/assets/ND.svg"
+    />
   </head>
   <body>
-    <div id="root"></div>
-    <!-- ✅ This must be here -->
+    <div id="root">
+      <div id="app-loader" role="status">
+        <div id="app-loader__mark" aria-hidden="true">N<span>D</span></div>
+        <div id="app-loader__spinner" aria-hidden="true"></div>
+        <p id="app-loader__label">Loading portfolio...</p>
+        <noscript>
+          <style>
+            #app-loader__spinner,
+            #app-loader__label {
+              display: none;
+            }
+
+            #app-loader noscript {
+              display: contents;
+            }
+          </style>
+          <p>This portfolio needs JavaScript. Enable it and refresh the page.</p>
+        </noscript>
+      </div>
+    </div>
+    <script>
+      window.addEventListener(
+        "error",
+        (event) => {
+          if (
+            !(event.target instanceof HTMLScriptElement) ||
+            event.target.type !== "module"
+          ) {
+            return;
+          }
+
+          const label = document.getElementById("app-loader__label");
+          const spinner = document.getElementById("app-loader__spinner");
+
+          if (!label || !spinner) return;
+
+          spinner.hidden = true;
+          label.textContent =
+            "The portfolio could not load. Check your connection and refresh.";
+        },
+        true,
+      );
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
