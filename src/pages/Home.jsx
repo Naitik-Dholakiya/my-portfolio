@@ -15,6 +15,7 @@ import {
   Layers3,
   LockKeyhole,
   Menu,
+  Mail,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -31,15 +32,15 @@ import {
   SiMysql,
   SiTailwindcss,
 } from 'react-icons/si';
-import gitGithub from '../assets/certificates/git_github.png';
-import promptEngineering from '../assets/certificates/prompt_engineering.png';
-import mongoDbBasics from '../assets/certificates/mongodb_basics.png';
-import cloudComputing from '../assets/certificates/cloud_computing.png';
-import machineLearning from '../assets/certificates/machine_learning.png';
-import billGeneratorImage from '../assets/projects/bill_generator.png';
-import krivayaClothingImage from '../assets/projects/krivaya_clothing.png';
-import portfolioImage from '../assets/projects/portfolio_website.png';
-import resumeBuilderImage from '../assets/projects/resume-builder.png';
+import gitGithub from '../assets/certificates/git_github.webp';
+import promptEngineering from '../assets/certificates/prompt_engineering.webp';
+import mongoDbBasics from '../assets/certificates/mongodb_basics.webp';
+import cloudComputing from '../assets/certificates/cloud_computing.webp';
+import machineLearning from '../assets/certificates/machine_learning.webp';
+import billGeneratorImage from '../assets/projects/bill_generator.webp';
+import krivayaClothingImage from '../assets/projects/krivaya_clothing.webp';
+import portfolioImage from '../assets/projects/portfolio_website.webp';
+import resumeBuilderImage from '../assets/projects/resume-builder.webp';
 import ThemeToggle from '../components/ThemeToggle.jsx';
 
 const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
@@ -66,6 +67,11 @@ const socials = [
     label: 'LinkedIn',
     icon: FaLinkedin,
   },
+  {
+    href: 'mailto:Naitik.dholakiya08@gmail.com',
+    label: 'Email',
+    icon: Mail,
+  },
 ];
 
 const skills = [
@@ -88,6 +94,7 @@ const projects = [
     tags: ['Laravel', 'PHP', 'MySQL', 'PDF Export'],
     href: 'https://github.com/Naitik-Dholakiya/bill-generator',
     link: 'https://vyapar.infinityfree.io/',
+    status: 'Live',
     motif: 'invoice',
   },
   {
@@ -97,6 +104,7 @@ const projects = [
       'A full-stack shop with product browsing, a dynamic cart, JWT authentication, and admin product and order management.',
     tags: ['MongoDB', 'Express', 'React', 'Node.js'],
     href: 'https://github.com/Naitik-Dholakiya/mern-ecommerce',
+    status: 'Source available',
     motif: 'shop',
   },
   {
@@ -106,6 +114,7 @@ const projects = [
       'A computer-vision project with dedicated face capture, model training, and recognition workflows.',
     tags: ['Python', 'OpenCV', 'Computer Vision'],
     href: 'https://github.com/Naitik-Dholakiya/Face-Recogination',
+    status: 'Source available',
     motif: 'vision',
   },
   {
@@ -116,6 +125,7 @@ const projects = [
       'A React app for creating and customizing resumes with a clean, approachable editing experience.',
     tags: ['React', 'JavaScript', 'Bootstrap'],
     href: 'https://github.com/Naitik-Dholakiya/resume-builder',
+    status: 'Source available',
     motif: 'resume',
   },
   {
@@ -125,6 +135,7 @@ const projects = [
       'A focused password-management project built with a modern JavaScript frontend.',
     tags: ['JavaScript', 'Password Management'],
     href: 'https://github.com/Naitik-Dholakiya/password-manager',
+    status: 'Source available',
     motif: 'password',
   },
   {
@@ -136,6 +147,7 @@ const projects = [
     tags: ['HTML', 'CSS', 'JavaScript'],
     href: 'https://github.com/Naitik-Dholakiya/Portfolio',
     link: 'https://naitik-dholakiya.github.io/my-portfolio/',
+    status: 'Live',
     motif: 'portfolio',
   },
   {
@@ -146,6 +158,7 @@ const projects = [
       'A private e-commerce platform for clothing, built with a modern storefront and a seamless shopping experience.',
     tags: ['Laravel', 'Tailwind CSS', 'MySQL'],
     href: null,
+    status: 'Private',
     motif: 'shop',
   },
 ];
@@ -386,7 +399,7 @@ function Home() {
             <ThemeToggle />
 
             <button
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-900/10 bg-white dark:border-white/15 dark:bg-ink-900 md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-900/10 bg-white dark:border-white/15 dark:bg-ink-900 md:hidden"
               type="button"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
@@ -401,7 +414,7 @@ function Home() {
 
       <main id="main">
         <section
-          className="relative mx-auto grid min-h-[calc(100svh-4.5rem)] w-[min(1200px,calc(100%-2rem))] grid-cols-1 items-center gap-6 py-12 sm:w-[min(1200px,calc(100%-3.5rem))] sm:gap-8 sm:py-16 md:grid-cols-[1.1fr_0.9fr] md:gap-[8%] md:py-20"
+          className="relative mx-auto grid min-h-[calc(100svh-4.5rem)] w-[min(1200px,calc(100%-2rem))] grid-cols-1 items-center gap-6 py-10 sm:w-[min(1200px,calc(100%-3.5rem))] sm:gap-8 sm:py-16 md:grid-cols-[1.1fr_0.9fr] md:gap-[8%] md:py-20"
           id="home"
         >
           <div className="relative z-10 max-w-2xl">
@@ -470,11 +483,11 @@ function Home() {
               </span>
               {socials.map(({ href, label, icon: Icon }) => (
                 <a
-                  className="grid h-9 w-9 place-items-center rounded-full border border-slate-900/15 text-slate-700 transition hover:-translate-y-0.5 hover:border-teal-700 hover:text-teal-800 dark:border-white/15 dark:text-slate-200 dark:hover:border-teal-300 dark:hover:text-teal-200"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-slate-900/15 text-slate-700 transition hover:-translate-y-0.5 hover:border-teal-700 hover:text-teal-800 dark:border-white/15 dark:text-slate-200 dark:hover:border-teal-300 dark:hover:text-teal-200"
                   href={href}
                   key={label}
-                  target="_blank"
-                  rel="noreferrer"
+                  target={href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
                   aria-label={label}
                 >
                   {createElement(Icon, { size: 18 })}
@@ -484,7 +497,7 @@ function Home() {
           </div>
 
           <MotionDiv
-            className="relative isolate grid min-h-[360px] place-items-center sm:min-h-[500px]"
+            className="relative isolate grid min-h-[300px] place-items-center sm:min-h-[500px]"
             initial={{ opacity: 0, scale: 0.94, rotate: 2 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.75, delay: 0.18, ease: 'easeOut' }}
@@ -493,16 +506,16 @@ function Home() {
           >
             <div className="absolute -z-10 h-[min(84vw,465px)] w-[min(84vw,465px)] rounded-full border border-teal-700/20 dark:border-teal-300/15" />
             <div className="absolute -z-10 h-[min(96vw,545px)] w-[min(96vw,545px)] rounded-full border border-slate-900/10 dark:border-white/10" />
-            <span className="absolute right-[11%] top-[8%] text-4xl text-sky-700 dark:text-sky-300">
+            <span aria-hidden="true" className="absolute right-[11%] top-[8%] text-4xl text-sky-700 dark:text-sky-300">
               ✳
             </span>
-            <span className="absolute bottom-[16%] left-[3%] text-2xl text-orange-500 dark:text-orange-300">
+            <span aria-hidden="true" className="absolute bottom-[16%] left-[3%] text-2xl text-orange-500 dark:text-orange-300">
               ✳
             </span>
             <div className="relative -z-10 h-[min(90vw,450px)] w-[min(80vw,400px)] overflow-hidden rounded-t-[48%] rounded-b-xl border border-teal-700/25 bg-teal-100 shadow-[22px_22px_0_rgba(8,127,128,0.1)] dark:border-teal-300/25 dark:bg-ink-800 dark:shadow-[22px_22px_0_rgba(112,232,218,0.1)]">
               <img
                 className="h-full w-full object-cover object-[center_28%]"
-                src={assetUrl('assets/hero-optimized.jpg')}
+                src={assetUrl('assets/hero-optimized.webp')}
                 alt=""
                 width="1080"
                 height="1440"
@@ -601,7 +614,7 @@ function Home() {
                 effortless.
               </p>
               <a
-                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-teal-800 dark:text-teal-200"
+                className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal-800 dark:text-teal-200"
                 href="#experience"
               >
                 More about my journey <ArrowRight size={17} />
@@ -682,6 +695,9 @@ function Home() {
                     <span className="absolute left-4 top-4 z-10 text-xs tracking-widest text-white/80">
                       {(index + 1).toString().padStart(2, '0')}
                     </span>
+                    <span className="absolute right-4 top-4 z-10 rounded-full border border-white/25 bg-slate-950/60 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-white">
+                      {project.status}
+                    </span>
                     <div className="absolute h-56 w-56 rounded-full border border-white/15 before:absolute before:-inset-10 before:rounded-full before:border before:border-white/10 before:content-['']" />
                     <div className={`relative rounded-full ${visual.first}`} />
                     <div className={`absolute rounded-full ${visual.second}`} />
@@ -692,7 +708,7 @@ function Home() {
                     <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2">
                       {project.href ? (
                         <a
-                          className="grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-slate-950/60 text-white transition hover:bg-teal-300 hover:text-ink-950"
+                          className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-slate-950/60 text-white transition hover:bg-teal-300 hover:text-ink-950"
                           href={project.href}
                           target="_blank"
                           rel="noreferrer"
@@ -711,7 +727,7 @@ function Home() {
                       )}
                       {project.link && (
                         <a
-                          className="grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-slate-950/60 text-white transition hover:bg-teal-300 hover:text-ink-950"
+                          className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-slate-950/60 text-white transition hover:bg-teal-300 hover:text-ink-950"
                           href={project.link}
                           target="_blank"
                           rel="noreferrer"
@@ -914,8 +930,8 @@ function Home() {
                   className="inline-flex min-h-11 items-center gap-2 rounded-md border border-teal-950/25 px-3.5 text-sm font-medium transition hover:bg-teal-950/5"
                   href={href}
                   key={label}
-                  target="_blank"
-                  rel="noreferrer"
+                  target={href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
                 >
                   {createElement(Icon, { size: 18 })}
                   Say hello on {label}
